@@ -492,6 +492,13 @@ client.on('messageCreate', async (message) => {
 
   if (!commands[cmd]) return;
 
+  // Vérification du rôle Staff
+  const STAFF_ROLE = 'Staff NewFlash';
+  const hasRole = message.member.roles.cache.some(r => r.name === STAFF_ROLE);
+  if (!hasRole) {
+    return message.reply({ embeds: [errorEmbed('Accès refusé', `Tu dois avoir le rôle **${STAFF_ROLE}** pour utiliser les commandes.`)] });
+  }
+
   try {
     await commands[cmd].execute(message, args);
   } catch (err) {
